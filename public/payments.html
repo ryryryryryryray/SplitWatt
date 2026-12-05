@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Loading...</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i>
+                        Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i>
+                        Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="home-link">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#" id="electricity-link" data-unavailable>
+                <i class="fa-solid fa-bolt"></i>
+                Electricity
+            </a>
+
+            <a href="#" id="water-link" data-unavailable>
+                <i class="fa-solid fa-droplet"></i>
+                Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i>
+                Billing
+            </a>
+
+            <a href="#" id="payments-link" class="active">
+                <i class="fa-solid fa-wallet"></i>
+                Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link" data-unavailable>
+                <i class="fa-solid fa-building"></i>
+                Rooms & units
+            </a>
+
+            <a href="#" id="members-link" hidden>
+                <i class="fa-solid fa-users"></i>
+                Members
+            </a>
+
+            <a href="#" id="announcements-link" data-unavailable hidden>
+                <i class="fa-solid fa-bullhorn"></i>
+                Announcements
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-chart-column"></i>
+                Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-regular fa-user"></i>
+                My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <button id="menu-button" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                Payments / <span id="breadcrumb-property">Loading...</span>
+            </div>
+
+            <div class="top-icons">
+                <div class="avatar" id="payment-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message"></p>
+
+        <!-- Page Header -->
+        <div class="dashboard-header">
+            <div>
+                <p class="section-label">FULL PAYMENT ONLY</p>
+                <h1>Payments & verification</h1>
+                <p id="payment-description">
+                    Manage and track utility payments.
+                </p>
+            </div>
+
+            <div class="header-buttons">
+                <button class="btn-secondary" id="export-payments" disabled>
+                    <i class="fa-solid fa-download"></i>
+                    Export
+                </button>
+
+                <button class="btn-primary" id="record-payment" hidden disabled>
+                    <i class="fa-solid fa-plus"></i>
+                    Record payment
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-container payment-summary">
+            <div class="summary-card">
+                <p>Pending verification</p>
+                <h2 id="pending-payments">0</h2>
+                <small id="pending-amount">₱0.00 total</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Verified payments</p>
+                <h2 id="verified-payments">0</h2>
+                <small id="verified-amount">₱0.00 total</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Rejected</p>
+                <h2 id="rejected-payments">0</h2>
+                <small>Unsuccessful verification</small>
+            </div>
+        </div>
+
+        <!-- Payment Records -->
+        <section class="dashboard-panel">
+            <div class="record-heading">
+                <div>
+                    <h2 id="records-title">Recent records</h2>
+                    <p id="record-count">0 records shown</p>
+                </div>
+
+                <div class="header-buttons">
+                    <input
+                        type="search"
+                        id="payment-search"
+                        placeholder="Search records..."
+                    >
+
+                    <select id="payment-status-filter">
+                        <option value="All">All statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Verified</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rooms-table-wrapper">
+                <table class="rooms-table">
+                    <thead>
+                        <tr>
+                            <th>Submission</th>
+                            <th>Member</th>
+                            <th>Method</th>
+                            <th>Amount</th>
+                            <th>Payment date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="payment-records">
+                        <tr>
+                            <td colspan="7" class="empty-room-record">
+                                No payment records available.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-pagination">
+                <small id="pagination-info">Showing 0 records</small>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="previous-page" disabled>
+                        Previous
+                    </button>
+
+                    <button class="btn-primary" id="current-page" disabled>
+                        1
+                    </button>
+
+                    <button class="btn-secondary" id="next-page" disabled>
+                        Next
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Record Payment Modal -->
+    <dialog class="unit-modal" id="payment-modal">
+        <div class="record-heading">
+            <div>
+                <h2>Record payment</h2>
+                <p>Submit your payment for verification.</p>
+            </div>
+
+            <button type="button" class="btn-secondary" id="close-payment-modal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="payment-form">
+            <div class="form-group">
+                <label for="payment-bill">Select unpaid bill</label>
+                <select id="payment-bill" required>
+                    <option value="">Select a bill</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-amount">Payment amount (₱)</label>
+                <input
+                    type="number"
+                    id="payment-amount"
+                    placeholder="0.00"
+                    readonly
+                >
+                <small>Full payment is required.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-method">Payment method</label>
+                <select id="payment-method" required>
+                    <option value="">Select payment method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="GCash">GCash</option>
+                    <option value="Maya">Maya</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reference-number">Reference number</label>
+                <input
+                    type="text"
+                    id="reference-number"
+                    maxlength="100"
+                    placeholder="Enter payment reference"
+                >
+                <small>Required for non-cash payments.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-date">Payment date</label>
+                <input type="date" id="payment-date" required>
+            </div>
+
+            <p class="form-error" id="payment-error"></p>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="cancel-payment">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary" id="submit-payment">
+                    Submit payment
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Payment Details Modal -->
+    <dialog class="unit-modal" id="review-modal">
+        <div class="record-heading">
+            <h2>Payment details</h2>
+
+            <button type="button" class="btn-secondary" id="close-review-modal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="billing-calculation" id="review-content">
+            Loading payment details...
+        </div>
+
+        <p class="form-error" id="review-error"></p>
+
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" id="cancel-review">
+                Close
+            </button>
+
+            <button type="button" class="btn-secondary" id="reject-payment" hidden>
+                Reject
+            </button>
+
+            <button type="button" class="btn-primary" id="approve-payment" hidden>
+                Verify payment
+            </button>
+        </div>
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="payments.js"></script>
+</body>
+</html>

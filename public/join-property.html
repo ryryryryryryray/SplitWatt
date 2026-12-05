@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Property - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="overview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3>Loading...</h3>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Overview
+            </a>
+
+            <a href="properties.html" class="active">
+                <i class="fa-solid fa-building"></i> My Properties
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+
+            <a href="account-settings.html">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>Join Property</strong></p>
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="profile.html" class="avatar" aria-label="My profile" style="text-decoration: none;">--</a>
+            </div>
+        </div>
+        <a href="properties.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to properties
+        </a>
+
+        <!-- Join Property -->
+        <section class="join-panel">
+            <div class="join-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <p class="section-label">PROPERTY INVITATION</p>
+            <h1>Join a shared property</h1>
+            <p class="join-description">
+                Enter the invitation code provided by your property manager.
+            </p>
+            <form id="join-form">
+                <div class="form-group">
+                    <label for="invite-code">Invitation code</label>
+                    <input type="text" id="invite-code" placeholder="SW-XXXX" maxlength="30" required>
+                    <small>Ask your property manager for the invitation code.</small>
+                </div>
+                <p class="join-description">
+                    Your request must be approved by the property manager before you can join.
+                </p>
+                <p id="join-error" class="form-error"></p>
+                <button type="submit" class="btn-primary join-button">
+                    Join property <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="join-success-modal" hidden>
+        <div class="success-modal-content" role="dialog" aria-modal="true" aria-labelledby="success-title">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 id="success-title">Join request sent!</h2>
+            <p>
+                Your request to join
+                <strong id="joined-property-name"></strong>
+                has been submitted successfully.
+            </p>
+            <span class="pending-badge">Pending approval</span>
+            <p>
+                Please wait for your property manager to approve your request.
+            </p>
+            <a href="properties.html" class="btn-primary success-button" id="success-back-button">
+                Back to My Properties
+            </a>
+        </div>
+    </div>
+
+    <script src="properties.js"></script>
+</body>
+
+</html>

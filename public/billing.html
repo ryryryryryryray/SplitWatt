@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Owner / Admin</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="admin-home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+
+            <a href="#" class="active" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-building"></i> Rooms & units
+            </a>
+
+            <a href="#" id="members-link">
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>
+                Billing /
+                <strong id="breadcrumb-property">Loading...</strong>
+            </p>
+
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="avatar" id="admin-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="billing-content">
+            <!-- Page Header -->
+            <section class="property-header rooms-header">
+                <div>
+                    <p class="section-label" id="billing-period-label">
+                        BILLING PERIOD
+                    </p>
+
+                    <h1>Billing & allocation</h1>
+
+                    <p>
+                        Preview, validate, finalize and publish utility bills.
+                    </p>
+                </div>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="export-bills" disabled>
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+
+                    <button class="btn-primary" id="generate-bills" disabled>
+                        <i class="fa-solid fa-plus"></i> Generate bills
+                    </button>
+                </div>
+            </section>
+
+            <!-- Reporting Month -->
+            <section class="utility-period">
+                <div class="form-group">
+                    <label for="billing-month">Billing month</label>
+                    <input type="month" id="billing-month">
+                </div>
+            </section>
+
+            <!-- Billing Summary -->
+            <section class="rooms-summary">
+                <div class="summary-card">
+                    <p>Draft bills</p>
+                    <h2 id="draft-bills">0</h2>
+                    <small>Awaiting review and publication</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Published bills</p>
+                    <h2 id="published-bills">0</h2>
+                    <small>Available to tenants</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total allocated</p>
+                    <h2 id="total-allocated">₱0.00</h2>
+                    <small>Total published utility charges</small>
+                </div>
+            </section>
+
+            <!-- Billing Records -->
+            <section class="dashboard-panel">
+                <div class="rooms-table-heading">
+                    <div>
+                        <h2>Recent records</h2>
+                        <p id="record-count">0 records shown</p>
+                    </div>
+
+                    <div class="rooms-filters">
+                        <input
+                            type="search"
+                            id="billing-search"
+                            placeholder="Search records..."
+                        >
+
+                        <select id="utility-filter">
+                            <option value="All">All utilities</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water">Water</option>
+                        </select>
+
+                        <select id="status-filter">
+                            <option value="All">All statuses</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Unpaid">Unpaid</option>
+                            <option value="Paid">Paid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="rooms-table-wrapper">
+                    <table class="rooms-table">
+                        <thead>
+                            <tr>
+                                <th>Bill reference</th>
+                                <th>Member</th>
+                                <th>Utility</th>
+                                <th>Amount</th>
+                                <th>Due date</th>
+                                <th>Payment status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="billing-records">
+                            <tr>
+                                <td colspan="7" class="empty-room-record">
+                                    No billing records available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-pagination">
+                    <p id="pagination-info">Showing 0 records</p>
+
+                    <div class="pagination-buttons">
+                        <button id="previous-page" disabled>Previous</button>
+                        <span id="current-page">1</span>
+                        <button id="next-page" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Generate Bills Modal -->
+    <dialog class="unit-modal billing-modal" id="billing-modal" aria-labelledby="billing-modal-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">UTILITY BILLING</p>
+                <h2 id="billing-modal-title">Generate utility bills</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-billing-modal"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="unit-modal-description">
+            Enter the main utility bill information to automatically
+            calculate individual room charges.
+        </p>
+
+        <form id="billing-form">
+            <!-- Utility Type -->
+            <div class="form-group">
+                <label for="billing-utility">Utility type</label>
+
+                <select id="billing-utility" required>
+                    <option value="">Select utility</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Water">Water</option>
+                </select>
+            </div>
+
+            <!-- Billing Period -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="billing-start">Billing start</label>
+                    <input type="date" id="billing-start" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="billing-end">Billing end</label>
+                    <input type="date" id="billing-end" required>
+                </div>
+            </div>
+
+            <!-- Provider Bill -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="provider-bill">
+                        Total provider bill (₱)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="provider-bill"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="e.g. 2500"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="main-consumption" id="main-consumption-label">
+                        Main meter consumption
+                    </label>
+
+                    <input
+                        type="number"
+                        id="main-consumption"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="e.g. 250"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Allocation Method -->
+            <div class="form-group">
+                <label for="allocation-method">
+                    Shared consumption allocation
+                </label>
+
+                <select id="allocation-method" required>
+                    <option value="Equal">Equal allocation</option>
+                    <option value="Proportional">Proportional allocation</option>
+                </select>
+
+                <small id="allocation-description" class="billing-help">
+                    Shared charges are divided equally among included rooms.
+                </small>
+            </div>
+
+            <!-- Due Date -->
+            <div class="form-group">
+                <label for="due-date">Payment due date</label>
+                <input type="date" id="due-date" required>
+            </div>
+
+            <!-- Automatic Calculation -->
+            <div class="billing-calculation">
+                <h3>Calculation summary</h3>
+
+                <div class="calculation-row">
+                    <span>Effective utility rate</span>
+                    <strong id="preview-rate">--</strong>
+                </div>
+
+                <div class="calculation-row">
+                    <span>Total room consumption</span>
+                    <strong id="preview-room-consumption">--</strong>
+                </div>
+
+                <div class="calculation-row">
+                    <span>Shared consumption</span>
+                    <strong id="preview-shared-consumption">--</strong>
+                </div>
+
+                <div class="calculation-row">
+                    <span>Total shared charge</span>
+                    <strong id="preview-shared-charge">--</strong>
+                </div>
+            </div>
+
+            <!-- Bill Preview -->
+            <div id="bill-preview" hidden>
+                <h3>Room bill breakdown</h3>
+
+                <div class="rooms-table-wrapper">
+                    <table class="rooms-table">
+                        <thead>
+                            <tr>
+                                <th>Room</th>
+                                <th>Consumption</th>
+                                <th>Usage charge</th>
+                                <th>Shared charge</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bill-preview-records"></tbody>
+                    </table>
+                </div>
+
+                <div class="billing-preview-total">
+                    <span>Total allocated</span>
+                    <strong id="preview-total">₱0.00</strong>
+                </div>
+            </div>
+
+            <p id="billing-warning" role="status"></p>
+            <p class="form-error" id="billing-error" role="alert"></p>
+
+            <div class="unit-modal-actions">
+                <button type="button" class="btn-secondary" id="cancel-billing">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-secondary" id="preview-bills">
+                    <i class="fa-solid fa-calculator"></i> Preview
+                </button>
+
+                <button type="button" class="btn-primary" id="save-draft" disabled>
+                    <i class="fa-solid fa-floppy-disk"></i> Save draft
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Bill Details Modal -->
+    <dialog class="unit-modal billing-modal" id="bill-details-modal" aria-labelledby="bill-details-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">BILL DETAILS</p>
+                <h2 id="bill-details-title">Utility bill</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-bill-details"
+                aria-label="Close bill details"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="bill-details-content"></div>
+
+        <p class="form-error" id="bill-details-error" role="alert"></p>
+
+        <div class="unit-modal-actions">
+            <button type="button" class="btn-secondary" id="cancel-bill-details">
+                Close
+            </button>
+
+            <button type="button" class="btn-primary" id="publish-bill" hidden>
+                <i class="fa-solid fa-check"></i> Publish bills
+            </button>
+        </div>
+    </dialog>
+    <dialog class="confirmation-modal" id="confirmation-modal">
+    <div class="confirmation-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <h2 id="confirmation-title">Confirm action</h2>
+    <p id="confirmation-message"></p>
+
+    <div id="confirmation-summary" hidden></div>
+
+    <div class="confirmation-actions">
+        <button type="button" class="btn-secondary" id="confirmation-cancel">
+            Cancel
+        </button>
+
+        <button type="button" class="btn-primary" id="confirmation-accept">
+            Confirm
+        </button>
+    </div>
+</dialog>
+    <script src="property-switcher.js"></script>
+    <script src="billing.js"></script>
+</body>
+</html>

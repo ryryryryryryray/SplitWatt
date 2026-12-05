@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Units - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Owner / Admin</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="admin-home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" class="active" id="rooms-link">
+                <i class="fa-solid fa-building"></i> Rooms & units
+            </a>
+
+            <a href="#" id="members-link">
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>
+                Rooms & units /
+                <strong id="breadcrumb-property">Loading...</strong>
+            </p>
+
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="avatar" id="admin-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="rooms-content" hidden>
+
+            <!-- Page Header -->
+            <section class="property-header rooms-header">
+                <div>
+                    <p class="section-label" id="total-units-label">
+                        TOTAL UNITS
+                    </p>
+
+                    <h1>Rooms & units</h1>
+
+                    <p>Manage occupancy, room assignments and submeters.</p>
+                </div>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="export-rooms">
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+
+                    <button class="btn-secondary" id="register-meter" disabled>
+                        <i class="fa-solid fa-gauge"></i> Register meter
+                    </button>
+
+                    <button class="btn-primary" id="add-unit" disabled>
+                        <i class="fa-solid fa-plus"></i> Add unit
+                    </button>
+                </div>
+            </section>
+
+            <!-- Room Summary -->
+            <section class="rooms-summary">
+                <div class="summary-card">
+                    <p>Occupied</p>
+                    <h2 id="occupied-rooms">0</h2>
+                    <small id="occupancy-rate">0% occupancy</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Available</p>
+                    <h2 id="vacant-rooms">0</h2>
+                    <small>Ready for assignment</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total units</p>
+                    <h2 id="total-rooms">0</h2>
+                    <small>Registered property rooms</small>
+                </div>
+            </section>
+
+            <!-- Room Records -->
+            <section class="dashboard-panel">
+                <div class="rooms-table-heading">
+                    <div>
+                        <h2>Room records</h2>
+                        <p id="record-count">0 records shown</p>
+                    </div>
+
+                    <div class="rooms-filters">
+                        <input
+                            type="search"
+                            id="room-search"
+                            placeholder="Search rooms..."
+                            aria-label="Search rooms"
+                        >
+
+                        <select id="room-filter" aria-label="Filter room status">
+                            <option value="All">All statuses</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Vacant">Vacant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="rooms-table-wrapper">
+                    <table class="rooms-table">
+                        <thead>
+                            <tr>
+                                <th>Space</th>
+                                <th>Occupancy</th>
+                                <th>Electricity meter</th>
+                                <th>Water meter</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="room-records"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add Unit Modal -->
+    <dialog class="unit-modal" id="add-unit-modal" aria-labelledby="unit-modal-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">PROPERTY MANAGEMENT</p>
+                <h2 id="unit-modal-title">Add unit</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-unit-modal"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="unit-modal-description">
+            Add a new room to
+            <strong id="unit-property-name">your property</strong>.
+        </p>
+
+        <form id="add-unit-form">
+            <div class="form-group">
+                <label for="unit-name">Room / Unit name</label>
+
+                <input
+                    type="text"
+                    id="unit-name"
+                    placeholder="e.g. Room 5"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="unit-status">Initial status</label>
+
+                <input
+                    type="text"
+                    id="unit-status"
+                    value="Vacant"
+                    readonly
+                >
+
+                <small>
+                    New rooms are available for tenant assignment.
+                </small>
+            </div>
+
+            <p class="form-error" id="unit-error" role="alert"></p>
+
+            <div class="unit-modal-actions">
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancel-unit"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="save-unit"
+                >
+                    <i class="fa-solid fa-plus"></i> Add unit
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Register Meter Modal -->
+    <dialog class="unit-modal" id="meter-modal" aria-labelledby="meter-modal-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">UTILITY MANAGEMENT</p>
+                <h2 id="meter-modal-title">Register submeter</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-meter-modal"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="unit-modal-description">
+            Register an electricity or water submeter for a room.
+        </p>
+
+        <form id="register-meter-form">
+            <div class="form-group">
+                <label for="meter-room">Room / Unit</label>
+
+                <select id="meter-room" required>
+                    <option value="">Select room</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="meter-utility">Utility type</label>
+
+                <select id="meter-utility" required>
+                    <option value="">Select utility</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="meter-number">Meter number</label>
+
+                <input
+                    type="text"
+                    id="meter-number"
+                    placeholder="e.g. EL-001"
+                    maxlength="50"
+                    required
+                >
+
+                <small>
+                    Enter the unique identifier of the submeter.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="meter-status">Status</label>
+
+                <input
+                    type="text"
+                    id="meter-status"
+                    value="Active"
+                    readonly
+                >
+            </div>
+
+            <p class="form-error" id="meter-error" role="alert"></p>
+
+            <div class="unit-modal-actions">
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancel-meter"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="save-meter"
+                >
+                    <i class="fa-solid fa-gauge"></i> Register meter
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="rooms.js"></script>
+</body>
+</html>

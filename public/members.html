@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members & Occupancy - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Owner / Admin</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="admin-home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-building"></i> Rooms & units
+            </a>
+
+            <a href="#" class="active" id="members-link">
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>
+                Members /
+                <strong id="breadcrumb-property">Loading...</strong>
+            </p>
+
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="avatar" id="admin-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="members-content" hidden>
+
+            <!-- Page Header -->
+            <section class="property-header rooms-header">
+                <div>
+                    <p class="section-label" id="active-members-label">
+                        0 ACTIVE MEMBERS
+                    </p>
+
+                    <h1>Members & occupancy</h1>
+
+                    <p>
+                        Manage join requests, room assignments,
+                        and property membership.
+                    </p>
+                </div>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="export-members" disabled>
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+
+                    <button class="btn-primary" id="invite-member" disabled>
+                        <i class="fa-solid fa-user-plus"></i> Invite member
+                    </button>
+                </div>
+            </section>
+
+            <!-- Member Summary -->
+            <section class="rooms-summary">
+                <div class="summary-card">
+                    <p>Active members</p>
+                    <h2 id="active-members">0</h2>
+                    <small>Approved tenants</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Pending requests</p>
+                    <h2 id="pending-requests">0</h2>
+                    <small>Awaiting approval</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Occupied rooms</p>
+                    <h2 id="occupied-rooms">0</h2>
+                    <small id="occupancy-description">
+                        Current room assignments
+                    </small>
+                </div>
+            </section>
+
+            <!-- Member Records -->
+            <section class="dashboard-panel">
+                <div class="rooms-table-heading">
+                    <div>
+                        <h2>Member records</h2>
+                        <p id="record-count">0 records shown</p>
+                    </div>
+
+                    <div class="rooms-filters">
+                        <input
+                            type="search"
+                            id="member-search"
+                            placeholder="Search members..."
+                            aria-label="Search members"
+                        >
+
+                        <select id="member-filter" aria-label="Filter membership">
+                            <option value="All">All statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Former Occupant">Former Occupant</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="rooms-table-wrapper">
+                    <table class="rooms-table">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Assignment</th>
+                                <th>Joined / Requested</th>
+                                <th>Membership</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="member-records"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- Room Requests -->
+<section class="occupancy-section">
+    <div class="dashboard-panel">
+        <div class="rooms-table-heading">
+            <div>
+                <h2>Room requests</h2>
+                <p>Review tenant transfer and check-out requests.</p>
+            </div>
+        </div>
+
+        <div class="rooms-table-wrapper">
+            <table class="rooms-table">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Request type</th>
+                        <th>Current room</th>
+                        <th>Target room</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="room-request-records"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+            <!-- Occupancy History -->
+            <section class="occupancy-section">
+                <div class="occupancy-heading">
+                    <h2>Occupancy history</h2>
+                    <p>Monitor room assignments and tenant stay records.</p>
+                </div>
+
+                <!-- Occupancy Summary -->
+                <div class="rooms-summary">
+                    <div class="summary-card">
+                        <p>Active occupants</p>
+                        <h2 id="active-occupants">--</h2>
+                        <small>Current room assignments</small>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Completed stays</p>
+                        <h2 id="completed-stays">--</h2>
+                        <small>Previous room assignments</small>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Total assignments</p>
+                        <h2 id="total-assignments">--</h2>
+                        <small>All occupancy records</small>
+                    </div>
+                </div>
+
+                <!-- Assignment Records -->
+                <div class="dashboard-panel">
+                    <div class="rooms-table-heading">
+                        <div>
+                            <h2>Assignment records</h2>
+                            <p id="assignment-count">Loading records...</p>
+                        </div>
+
+                        <div class="rooms-filters">
+                            <input
+                                type="search"
+                                id="assignment-search"
+                                placeholder="Search assignments..."
+                                aria-label="Search assignments"
+                            >
+
+                            <select id="assignment-filter" aria-label="Filter assignments">
+                                <option value="All">All statuses</option>
+                                <option value="Active">Active</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rooms-table-wrapper">
+                        <table class="rooms-table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Checkout</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="assignment-records"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Room Request Modal -->
+<dialog class="unit-modal" id="room-request-modal">
+    <div class="unit-modal-header">
+        <div>
+            <p class="section-label">OCCUPANCY MANAGEMENT</p>
+            <h2>Review room request</h2>
+        </div>
+
+        <button type="button"
+            class="unit-close-button"
+            id="close-room-request">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <form id="room-review-form">
+        <div class="form-group">
+            <label>Member name</label>
+            <input type="text" id="room-review-member" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Request type</label>
+            <input type="text" id="room-review-type" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Current room</label>
+            <input type="text" id="room-review-current" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Target room</label>
+            <input type="text" id="room-review-target" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Reason</label>
+            <textarea id="room-review-reason" readonly></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Admin response</label>
+            <textarea
+                id="room-review-response"
+                placeholder="Enter your response"
+                minlength="5"
+                maxlength="1000"
+                required
+            ></textarea>
+        </div>
+
+        <p class="form-error" id="room-review-error"></p>
+
+        <div class="unit-modal-actions">
+            <button type="button"
+                class="btn-secondary"
+                id="reject-room-request">
+                Reject
+            </button>
+
+            <button type="submit"
+                class="btn-primary"
+                id="approve-room-request">
+                <i class="fa-solid fa-check"></i>
+                Approve
+            </button>
+        </div>
+    </form>
+</dialog>
+    <!-- Review Request Modal -->
+    <dialog class="unit-modal" id="review-member-modal" aria-labelledby="review-member-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">MEMBERSHIP MANAGEMENT</p>
+                <h2 id="review-member-title">Review join request</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-review-modal"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="unit-modal-description">
+            Review the request and assign an available room
+            before approving the member.
+        </p>
+
+        <form id="review-member-form">
+            <div class="form-group">
+                <label for="request-member-name">Member name</label>
+                <input type="text" id="request-member-name" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="request-date">Request date</label>
+                <input type="text" id="request-date" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="assigned-room">Room assignment</label>
+
+                <select id="assigned-room">
+                    <option value="">Select available room</option>
+                </select>
+
+                <small>A room is required when approving a request.</small>
+            </div>
+
+            <p class="form-error" id="review-error" role="alert"></p>
+
+            <div class="unit-modal-actions">
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="reject-member"
+                >
+                    Reject
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="approve-member"
+                >
+                    <i class="fa-solid fa-check"></i> Approve
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Member Details Modal -->
+    <dialog class="unit-modal" id="member-details-modal" aria-labelledby="member-details-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">MEMBER INFORMATION</p>
+                <h2 id="member-details-title">Member details</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-member-details"
+                aria-label="Close details"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="form-group">
+            <label for="detail-member-name">Full name</label>
+            <input type="text" id="detail-member-name" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="detail-member-email">Email address</label>
+            <input type="text" id="detail-member-email" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="detail-member-room">Assigned room</label>
+            <input type="text" id="detail-member-room" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="detail-member-date">Date joined</label>
+            <input type="text" id="detail-member-date" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="detail-member-status">Membership status</label>
+            <input type="text" id="detail-member-status" readonly>
+        </div>
+
+        <div class="unit-modal-actions">
+            <button
+                type="button"
+                class="btn-secondary"
+                id="cancel-member-details"
+            >
+                Close
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Invite Member Modal -->
+    <dialog class="unit-modal" id="invite-member-modal" aria-labelledby="invite-member-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">PROPERTY INVITATION</p>
+                <h2 id="invite-member-title">Invite member</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-invite-modal"
+                aria-label="Close invitation"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="unit-modal-description">
+            Share this invitation code with your tenant.
+            Their request must be approved before they can join.
+        </p>
+
+        <div class="form-group">
+            <label for="property-invite-code">Invitation code</label>
+            <input type="text" id="property-invite-code" readonly>
+        </div>
+
+        <p id="invite-message" role="status"></p>
+
+        <div class="unit-modal-actions">
+            <button
+                type="button"
+                class="btn-primary"
+                id="copy-invite-code"
+            >
+                <i class="fa-solid fa-copy"></i> Copy code
+            </button>
+        </div>
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="members.js"></script>
+</body>
+</html>

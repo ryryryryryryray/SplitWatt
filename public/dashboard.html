@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="overview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="personal-overview">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3 id="workspace-name">Loading...</h3>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html" class="active">
+                <i class="fa-solid fa-house"></i> Overview
+            </a>
+            <a href="properties.html">
+                <i class="fa-solid fa-building"></i> My Properties
+            </a>
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+            <a href="account-settings.html">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+
+        <header class="overview-topbar">
+            <a href="dashboard.html" class="overview-brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h2>Split<span>Watt</span></h2>
+                    <small>UTILITY SHARING, MADE CLEAR</small>
+                </div>
+            </a>
+
+            <div class="overview-top-actions">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="profile.html" class="overview-avatar" id="overview-avatar" aria-label="My profile">
+                    U
+                </a>
+
+                <button id="welcome-logout" class="btn-secondary" hidden>
+                    <i class="fa-solid fa-right-from-bracket"></i> Log out
+                </button>
+            </div>
+        </header>
+
+        <p id="overview-loading">Loading your workspace...</p>
+        <p id="overview-error" class="overview-error" hidden></p>
+
+        <!-- New Account -->
+        <section id="welcome-section" hidden>
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+                <span class="welcome-eyebrow">
+                    LET'S GET YOU STARTED
+                </span>
+
+                <h1>Welcome to <span>SplitWatt!</span></h1>
+
+                <p>
+                    A smarter way to manage shared utilities.
+                    Create your own property or join an existing one
+                    to get started.
+                </p>
+            </div>
+        </section>
+
+        <!-- Existing Account -->
+        <section id="account-section" hidden>
+            <header class="dashboard-header">
+                <div>
+                    <p class="section-label">WORKSPACE OVERVIEW</p>
+                    <h1 id="welcome-message">Welcome back.</h1>
+                    <p>Manage and access your properties in one place.</p>
+                </div>
+            </header>
+
+            <div class="summary-container overview-summary">
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <p>Total properties</p>
+                    <h2 id="total-properties">0</h2>
+                    <small>Across your workspace</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <p>Owned properties</p>
+                    <h2 id="owned-properties">0</h2>
+                    <small>Properties you manage</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p>Joined properties</p>
+                    <h2 id="joined-properties">0</h2>
+                    <small>Properties you belong to</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section id="quick-actions-section" hidden>
+            <h2 class="overview-section-title" id="quick-actions-title">
+                Quick actions
+            </h2>
+
+            <h2 class="welcome-action-title">
+                Choose how to get started
+            </h2>
+
+            <div class="overview-actions">
+
+                <!-- Create Property -->
+                <a href="create-property.html" class="overview-action create-action">
+                    <div class="overview-action-icon">
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </div>
+
+                    <span class="welcome-role">
+                        FOR PROPERTY OWNERS
+                    </span>
+
+                    <h2>Create Property</h2>
+
+                    <p>Set up and manage your own property.</p>
+
+                    <ul class="welcome-features">
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Manage rooms and tenants
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Monitor utility consumption
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Generate and track bills
+                        </li>
+                    </ul>
+
+                    <span class="action-button">
+                        Create property
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- Join Property -->
+                <a href="join-property.html" class="overview-action join-action">
+                    <div class="overview-action-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <span class="welcome-role">
+                        FOR TENANTS &amp; MEMBERS
+                    </span>
+
+                    <h2>Join Property</h2>
+
+                    <p>Join an existing property using an invitation code.</p>
+
+                    <ul class="welcome-features">
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            View your utility consumption
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Access bills and payments
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Raise billing concerns
+                        </li>
+                    </ul>
+
+                    <span class="action-button">
+                        Join property
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Property List -->
+        <section class="dashboard-panel" id="properties-section" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Your properties</h2>
+                    <p>Select a property to open its workspace.</p>
+                </div>
+
+                <a href="properties.html">View all →</a>
+            </div>
+
+            <div id="overview-property-list"></div>
+        </section>
+
+        <!-- Join Requests -->
+        <section class="dashboard-panel" id="requests-section" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Your join requests</h2>
+                    <p>Track your property membership requests.</p>
+                </div>
+            </div>
+
+            <div id="overview-request-list"></div>
+        </section>
+
+        <!-- Quick Information -->
+        <section class="dashboard-panel overview-information" id="information-section" hidden>
+            <div class="card-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <div>
+                <h3>Your account is ready</h3>
+                <p>
+                    Your property dashboard will become available
+                    after creating a property or receiving approval
+                    to join one.
+                </p>
+            </div>
+        </section>
+
+        <!-- Welcome Footer -->
+        <footer class="welcome-footer">
+            <p>© 2026 SplitWatt. Utility sharing, made clear.</p>
+            <div>
+                <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>
+                <span>·</span>
+                <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

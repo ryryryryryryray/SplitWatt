@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Member / Tenant</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+            <a href="#" class="active" id="user-home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+            <a href="#" id="tenant-billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+            <a href="#" id="tenant-payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+            <a href="#my-room" id="my-room-link">
+                <i class="fa-solid fa-building"></i> Rooms &amp; units
+            </a>
+            <a href="#" id="announcements-link">
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>Dashboard / <strong id="breadcrumb-property">Loading...</strong></p>
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="avatar" id="user-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="user-content" hidden>
+            <!-- Welcome Header -->
+            <section class="property-header admin-welcome">
+                <div>
+                    <p class="section-label">YOUR SPACE</p>
+                    <h1 id="welcome-message">Welcome back.</h1>
+                    <p>Track your utility consumption, bills and payments.</p>
+                </div>
+                <div class="billing-period-box">
+                    <small>Current billing period</small>
+                    <h3>Not configured yet</h3>
+                </div>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="summary-container">
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <p>Assigned room</p>
+                    <h2 id="assigned-room">--</h2>
+                    <small>Your assigned unit</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon water-icon">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <p>Current bill</p>
+                    <h2>--</h2>
+                    <small>Billing not connected yet</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon payment-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <p>Payment status</p>
+                    <h2>--</h2>
+                    <small>Payment verification</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon request-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+                    <p>Open requests</p>
+                    <h2>--</h2>
+                    <small>Requests not connected yet</small>
+                </div>
+            </section>
+
+            <!-- Utility Overview -->
+            <div class="panel-heading">
+                <div>
+                    <h2>Utility overview</h2>
+                    <p>Your assigned room consumption.</p>
+                </div>
+            </div>
+
+            <section class="dashboard-grid">
+                <div class="dashboard-panel" id="electricity-panel">
+                    <div class="panel-heading">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h2>Electricity</h2>
+                    </div>
+                    <h2>-- kWh</h2>
+                    <div class="utility-empty">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <p>Electricity monitoring not connected yet.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel" id="water-panel">
+                    <div class="panel-heading">
+                        <div class="card-icon water-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h2>Water</h2>
+                    </div>
+                    <h2>-- m³</h2>
+                    <div class="utility-empty">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <p>Water monitoring not connected yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity and Announcement -->
+            <section class="dashboard-grid">
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent activity</h2>
+                            <p>Latest property events</p>
+                        </div>
+                    </div>
+                    <div class="utility-empty">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <p>Activity tracking not connected yet.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Latest announcement</h2>
+                            <p>From property management</p>
+                        </div>
+                    </div>
+                    <div class="utility-empty">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <p>Announcements not connected yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room Information -->
+            <section class="dashboard-panel" id="my-room">
+                <div class="panel-heading">
+                    <h2>My room information</h2>
+                </div>
+                <div class="information-grid">
+                    <div>
+                        <span>Property name</span>
+                        <strong id="user-property-name">--</strong>
+                    </div>
+                    <div>
+                        <span>Assigned room</span>
+                        <strong id="user-room-name">--</strong>
+                    </div>
+                    <div>
+                        <span>Address</span>
+                        <strong id="user-property-address">--</strong>
+                    </div>
+                    <div>
+                        <span>Your role</span>
+                        <strong>Member / Tenant</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Occupancy Requests -->
+            <section class="dashboard-panel" style="margin-top: 24px;">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Room requests</h2>
+                        <p>Request a room transfer or check-out.</p>
+                    </div>
+                </div>
+
+                <form id="occupancy-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="request-type">Request type</label>
+                            <select id="request-type" required>
+                                <option value="Transfer">Room Transfer</option>
+                                <option value="Check-out">Check-out</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="target-room-group">
+                            <label for="target-room">Preferred room</label>
+                            <select id="target-room" required>
+                                <option value="">Select available room</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="request-reason">Reason</label>
+                        <textarea id="request-reason" rows="4" minlength="10" maxlength="1000"
+                            placeholder="Enter the reason for your request" required></textarea>
+                    </div>
+
+                    <p id="occupancy-message" role="status"></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-occupancy" disabled>
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit Request
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Request History -->
+            <section class="dashboard-panel" style="margin-top: 24px;">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Request history</h2>
+                        <p>Track your submitted room requests.</p>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; min-width: 650px; text-align: left;">
+                        <thead>
+                            <tr>
+                                <th>Request</th>
+                                <th>Previous room</th>
+                                <th>Target room</th>
+                                <th>Status</th>
+                                <th>Admin response</th>
+                            </tr>
+                        </thead>
+                        <tbody id="occupancy-records">
+                            <tr>
+                                <td colspan="5">Loading requests...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="property-switcher.js"></script>
+    <script src="user-dashboard.js"></script>
+</body>
+
+</html>

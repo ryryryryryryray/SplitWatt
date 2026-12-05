@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SplitWatt</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Registration Section -->
+    <main class="auth-page">
+        <a href="index.html" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i> Back to home
+        </a>
+        <div class="auth-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div>
+                    <h2>Split<span>Watt</span></h2>
+                    <small>UTILITY SHARING, MADE CLEAR</small>
+                </div>
+            </a>
+            <h1>Create an account.</h1>
+            <p class="auth-description">Start sharing utilities fairly and transparently.</p>
+            <!-- Registration Form -->
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="fullname">Full name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" placeholder="Create a password"
+                            minlength="8" required>
+                        <button type="button" class="toggle-password" aria-label="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm password</label>
+                    <div class="password-container">
+                        <input type="password" id="confirm-password" name="confirm-password"
+                            placeholder="Confirm your password" required>
+                        <button type="button" class="toggle-password" aria-label="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="terms-agreement">
+                    <input type="checkbox" id="agree-terms" name="agree-terms" required>
+                    <label for="agree-terms">
+                        I agree to the
+                        <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>
+                        and
+                        <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <p id="error-message"></p>
+
+                <button type="submit" class="btn-primary auth-button" id="register-button">
+                    Create account →
+                </button>
+            </form>
+            <p class="auth-footer">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+        </div>
+    </main>
+    <!-- Registration Success Modal -->
+    <div class="register-modal" id="register-success-modal" hidden>
+        <div class="register-modal-content" role="dialog" aria-modal="true" aria-labelledby="register-success-title">
+            <div class="register-success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h2 id="register-success-title">Account created successfully!</h2>
+
+            <p>
+                Welcome to SplitWatt! Your account is ready.
+                You can now sign in to get started.
+            </p>
+
+            <a href="login.html" class="btn-primary" id="continue-login">
+                Continue to login
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

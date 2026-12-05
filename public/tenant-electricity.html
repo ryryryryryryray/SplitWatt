@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Monitoring - SplitWatt</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-utility="Electricity">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" type="button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Member / Tenant</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="user-home-link">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#" id="electricity-link" class="active">
+                <i class="fa-solid fa-bolt"></i>
+                Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i>
+                Water
+            </a>
+
+            <a href="#" id="tenant-billing-link">
+                <i class="fa-solid fa-receipt"></i>
+                Billing
+            </a>
+
+            <a href="#" id="tenant-payments-link">
+                <i class="fa-solid fa-wallet"></i>
+                Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="my-room-link">
+                <i class="fa-solid fa-building"></i>
+                Rooms & Units
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bullhorn"></i>
+                Announcements
+            </a>
+
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i>
+                Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <header class="top-bar">
+            <button id="menu-button" type="button">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <span id="breadcrumb-property">Property</span>
+
+            <div class="top-icons">
+                <div class="avatar" id="user-avatar">U</div>
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <div>
+                <h1 id="utility-title">Electricity Monitoring</h1>
+                <p id="utility-description">
+                    Monitor your room's utility consumption.
+                </p>
+            </div>
+        </div>
+
+        <p id="utility-message"></p>
+
+        <div id="utility-content" hidden>
+
+            <!-- Utility Navigation -->
+            <div class="header-buttons utility-navigation">
+                <a href="#" class="btn-primary" id="electricity-tab">
+                    <i class="fa-solid fa-bolt"></i>
+                    Electricity
+                </a>
+
+                <a href="#" class="btn-secondary" id="water-tab">
+                    <i class="fa-solid fa-droplet"></i>
+                    Water
+                </a>
+            </div>
+
+            <!-- Consumption Summary -->
+            <div class="summary-container">
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <p>Assigned Room</p>
+                    <h2 id="assigned-room">--</h2>
+                    <small>Current room assignment</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <p>Electricity Consumption</p>
+                    <h2 id="electricity-consumption">--</h2>
+                    <small>Selected date range</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <p>Water Consumption</p>
+                    <h2 id="water-consumption">--</h2>
+                    <small>Selected date range</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <p>Last Reading Date</p>
+                    <h2 id="last-updated">--</h2>
+                    <small>Latest available reading</small>
+                </div>
+
+            </div>
+
+            <!-- Consumption Chart -->
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Consumption History</h2>
+                        <p>Track your utility usage over time.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-primary" id="apply-filter">
+                        Apply Filter
+                    </button>
+
+                    <button class="btn-secondary" id="reset-filter">
+                        Reset
+                    </button>
+                </div>
+
+                <div style="height: 300px; margin-top: 20px;">
+                    <canvas id="consumption-chart"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Consumption Details -->
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Consumption Details</h2>
+                        <p>Latest available meter reading.</p>
+                    </div>
+                </div>
+
+                <div class="summary-container">
+
+                    <div class="summary-card">
+                        <p>Meter Number</p>
+                        <h2 id="meter-number">--</h2>
+                        <small id="reading-room">--</small>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Previous Reading</p>
+                        <h2 id="previous-reading">--</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Current Reading</p>
+                        <h2 id="current-reading">--</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Recorded Consumption</p>
+                        <h2 id="latest-consumption">--</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Reading History -->
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Meter Reading History</h2>
+                        <p>View readings from your room assignments.</p>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Room</th>
+                                <th>Meter</th>
+                                <th>Previous</th>
+                                <th>Current</th>
+                                <th>Consumption</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reading-records">
+                            <tr>
+                                <td colspan="6">
+                                    Loading readings...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Monitoring Information -->
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <h2>Monitoring Information</h2>
+                </div>
+
+                <p>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Utility readings are recorded by the property
+                    administrator. This page is for monitoring only.
+                </p>
+
+                <p>
+                    Demonstration records are sample data and do not
+                    represent verified utility provider readings.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="property-switcher.js"></script>
+    <script src="tenant-utilities.js"></script>
+
+</body>
+
+</html>

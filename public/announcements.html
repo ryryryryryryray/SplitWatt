@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | SplitWatt</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        .announcement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .announcement-card {
+            background: #130e10;
+            border: 1px solid #352329;
+            border-radius: 14px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .announcement-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .announcement-category {
+            color: #ed3156;
+            background: rgba(237, 49, 86, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .announcement-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-published {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .status-draft {
+            color: #facc15;
+            background: rgba(250, 204, 21, 0.1);
+        }
+
+        .status-archived {
+            color: #a1a1aa;
+            background: rgba(161, 161, 170, 0.1);
+        }
+
+        .announcement-card h3 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .announcement-description {
+            color: #b5a9ad;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-bottom: 20px;
+        }
+
+        .announcement-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: #92858a;
+            font-size: 12px;
+            padding-top: 16px;
+            border-top: 1px solid #352329;
+        }
+
+        .announcement-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .announcement-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .announcement-filters input,
+        .announcement-filters select,
+        .announcement-form input,
+        .announcement-form select,
+        .announcement-form textarea {
+            background: #100a0e;
+            color: #ffffff;
+            border: 1px solid #352329;
+            border-radius: 8px;
+            padding: 12px;
+            font: inherit;
+            outline: none;
+        }
+
+        .announcement-filters input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .announcement-filters select {
+            min-width: 150px;
+        }
+
+        .announcement-form input,
+        .announcement-form select,
+        .announcement-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .announcement-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .announcement-form input:focus,
+        .announcement-form select:focus,
+        .announcement-form textarea:focus {
+            border-color: #ed3156;
+        }
+
+        .announcement-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .announcement-modal-content {
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #130e10;
+            border: 1px solid #352329;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .announcement-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .announcement-close {
+            background: none;
+            border: none;
+            color: #b5a9ad;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .announcement-form .form-group {
+            margin-bottom: 18px;
+        }
+
+        .announcement-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e5dce0;
+            font-size: 14px;
+        }
+
+        .announcement-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #92858a;
+        }
+
+        .announcement-empty i {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .announcement-empty h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .announcement-message {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .announcement-message.error {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.08);
+            border-color: rgba(248, 113, 113, 0.2);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1000px) {
+            .announcement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .announcement-filters input,
+            .announcement-filters select {
+                width: 100%;
+            }
+
+            .announcement-modal-content {
+                padding: 20px;
+            }
+
+            .announcement-card {
+                padding: 18px;
+            }
+        }
+
+        .confirmation-content {
+            max-width: 440px;
+            box-sizing: border-box;
+        }
+
+        .confirmation-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(237, 49, 86, 0.12);
+            color: #ed3156;
+            border-radius: 12px;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-content h2 {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .confirmation-content p {
+            color: #b5a9ad;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .confirmation-content .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .announcement-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #352329;
+        }
+
+        .announcement-pagination p {
+            color: #92858a;
+            font-size: 13px;
+        }
+
+        .pagination-buttons,
+        #page-numbers {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination-button {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid #352329;
+            border-radius: 8px;
+            background: #130e10;
+            color: #b5a9ad;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .pagination-button:hover:not(:disabled) {
+            border-color: #ed3156;
+            color: #ffffff;
+        }
+
+        .pagination-button.active {
+            background: #ed3156;
+            border-color: #ed3156;
+            color: #ffffff;
+        }
+
+        .pagination-button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .tenant-view .summary-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 600px) {
+            .tenant-view .summary-container {
+                grid-template-columns: 1fr;
+            }
+
+            .announcement-pagination {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" type="button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Property workspace</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="home-link">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i>
+                Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i>
+                Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i>
+                Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i>
+                Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-building"></i>
+                <span id="rooms-label">Rooms &amp; Units</span>
+            </a>
+
+            <a href="#" id="members-link">
+                <i class="fa-solid fa-users"></i>
+                Members
+            </a>
+
+            <a href="#" class="active" id="announcements-link">
+                <i class="fa-solid fa-bullhorn"></i>
+                Announcements
+            </a>
+
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i>
+                Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <header class="top-bar">
+            <div class="breadcrumb">
+                <button class="menu-button" id="menu-button" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <span id="breadcrumb-property">Property</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Announcements</span>
+            </div>
+
+            <div class="top-icons">
+                <div class="avatar" id="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="dashboard-header">
+            <div>
+                <p class="section-label">PROPERTY MANAGEMENT</p>
+                <h1>Announcements</h1>
+                <p id="page-description">
+                    Stay informed about property updates and important notices.
+                </p>
+            </div>
+
+            <div class="header-buttons">
+                <button class="btn-primary" id="new-announcement" type="button" hidden>
+                    <i class="fa-solid fa-plus"></i>
+                    New announcement
+                </button>
+            </div>
+        </section>
+
+        <div class="announcement-message" id="announcement-message" role="status" hidden>
+        </div>
+
+        <div id="announcement-content" hidden>
+
+            <!-- Summary Cards -->
+            <div class="summary-container">
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <p>Total announcements</p>
+                    <h2 id="total-announcements">0</h2>
+                    <small>Property notices</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <p>Published</p>
+                    <h2 id="published-announcements">0</h2>
+                    <small>Visible to tenants</small>
+                </div>
+
+                <div class="summary-card" id="draft-card" hidden>
+                    <div class="card-icon">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <p>Drafts</p>
+                    <h2 id="draft-announcements">0</h2>
+                    <small>Awaiting publication</small>
+                </div>
+
+                <div class="summary-card" id="archived-card" hidden>
+                    <div class="card-icon">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <p>Archived</p>
+                    <h2 id="archived-announcements">0</h2>
+                    <small>Previous announcements</small>
+                </div>
+
+            </div>
+
+            <!-- Announcement Records -->
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Property announcements</h2>
+                        <p>View notices, reminders, and property updates.</p>
+                    </div>
+                </div>
+
+                <div class="announcement-filters">
+
+                    <input type="search" id="announcement-search" placeholder="Search announcements..."
+                        aria-label="Search announcements">
+
+                    <select id="category-filter" aria-label="Filter by category">
+                        <option value="">All categories</option>
+                        <option value="General">General</option>
+                        <option value="Billing">Billing</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Utility">Utility</option>
+                        <option value="Reminder">Reminder</option>
+                    </select>
+
+                    <select id="status-filter" aria-label="Filter by status" hidden>
+                        <option value="">All statuses</option>
+                        <option value="Published">Published</option>
+                        <option value="Draft">Draft</option>
+                        <option value="Archived">Archived</option>
+                    </select>
+
+                </div>
+
+                <div class="announcement-grid" id="announcement-list">
+                </div>
+
+                <!-- Pagination -->
+                <div class="announcement-pagination" id="announcement-pagination" hidden>
+                    <p id="pagination-info">Showing 0 announcements</p>
+
+                    <div class="pagination-buttons">
+                        <button type="button" id="previous-page" class="pagination-button" aria-label="Previous page">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div id="page-numbers"></div>
+
+                        <button type="button" id="next-page" class="pagination-button" aria-label="Next page">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Announcement Form -->
+    <div class="announcement-modal" id="announcement-modal" role="dialog" aria-modal="true"
+        aria-labelledby="modal-title" hidden>
+
+        <div class="announcement-modal-content">
+
+            <div class="announcement-modal-header">
+                <h2 id="modal-title">New announcement</h2>
+
+                <button class="announcement-close" id="close-modal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form class="announcement-form" id="announcement-form">
+
+                <input type="hidden" id="announcement-id">
+
+                <div class="form-group">
+                    <label for="announcement-title">Title</label>
+                    <input type="text" id="announcement-title" maxlength="150" placeholder="Enter announcement title"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="announcement-category">Category</label>
+                    <select id="announcement-category" required>
+                        <option value="">Select category</option>
+                        <option value="General">General</option>
+                        <option value="Billing">Billing</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Utility">Utility</option>
+                        <option value="Reminder">Reminder</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="announcement-description">Description</label>
+                    <textarea id="announcement-description" maxlength="5000"
+                        placeholder="Write your announcement here..." required></textarea>
+                </div>
+
+                <div class="form-group" id="publication-group">
+                    <label for="announcement-status">Publication status</label>
+                    <select id="announcement-status">
+                        <option value="Draft">Save as draft</option>
+                        <option value="Published">Publish immediately</option>
+                    </select>
+                </div>
+
+                <p class="form-error" id="announcement-error" hidden></p>
+
+                <div class="form-actions">
+                    <button class="btn-secondary" id="cancel-announcement" type="button">
+                        Cancel
+                    </button>
+
+                    <button class="btn-primary" id="save-announcement" type="submit">
+                        Save announcement
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+    <!-- Confirmation Modal -->
+    <div class="announcement-modal" id="confirmation-modal" role="dialog" aria-modal="true"
+        aria-labelledby="confirmation-title" hidden>
+
+        <div class="announcement-modal-content confirmation-content">
+
+            <div class="confirmation-icon">
+                <i id="confirmation-icon" class="fa-solid fa-box-archive"></i>
+            </div>
+
+            <h2 id="confirmation-title">Confirm action</h2>
+
+            <p id="confirmation-description">
+                Are you sure you want to continue?
+            </p>
+
+            <div class="form-actions">
+                <button class="btn-secondary" id="confirmation-cancel" type="button">
+                    Cancel
+                </button>
+
+                <button class="btn-primary" id="confirmation-submit" type="button">
+                    Confirm
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <script src="property-switcher.js"></script>
+    <script src="announcements.js"></script>
+
+</body>
+
+</html>

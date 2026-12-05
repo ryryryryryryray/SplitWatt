@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3>Alex Rivera</h3>
+        </div>
+        <nav class="navigation">
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Overview</a>
+            <a href="properties.html" class="active"><i class="fa-solid fa-building"></i> My Properties</a>
+            <a href="readings.html"><i class="fa-solid fa-gauge"></i> Meter Readings</a>
+            <a href="bills.html"><i class="fa-solid fa-receipt"></i> Bills & Payments</a>
+            <a href="disputes.html"><i class="fa-solid fa-triangle-exclamation"></i> Disputes</a>
+            <a href="analytics.html"><i class="fa-solid fa-chart-column"></i> Reports & Analytics</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <a href="login.html" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>Property Details</strong></p>
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <i class="fa-regular fa-bell"></i>
+                <div class="avatar">AR</div>
+            </div>
+        </div>
+        <a href="properties.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to properties
+        </a>
+
+        <!-- Property Header -->
+        <section class="property-header">
+            <div>
+                <p class="section-label" id="detail-type">SHARED HOME</p>
+                <h1 id="detail-name">Maple House</h1>
+                <p id="detail-address">128 Maple Street, Quezon City</p>
+                <div class="property-meta">
+                    <span class="active-status">● ACTIVE</span>
+                    <span id="detail-members">5 members</span>
+                    <span id="detail-units">4 units</span>
+                </div>
+            </div>
+            <div class="header-buttons">
+                <button class="btn-secondary" id="edit-button">
+                    <i class="fa-solid fa-pen"></i> Edit
+                </button>
+                <button class="btn-danger" id="delete-button">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+            </div>
+        </section>
+
+        <!-- Property Navigation -->
+        <div class="property-tabs">
+            <button class="tab-button active" data-tab="overview">Overview</button>
+            <button class="tab-button" data-tab="members">Members</button>
+            <button class="tab-button" data-tab="units">Units & rooms</button>
+            <button class="tab-button" data-tab="meters">Submeters</button>
+            <button class="tab-button" data-tab="activity">Activity</button>
+        </div>
+
+        <!-- Overview -->
+        <section class="tab-content" id="overview">
+            <div class="details-grid">
+                <div class="details-panel">
+                    <div class="details-heading">
+                        <small>PROPERTY INFORMATION</small>
+                        <h2>At a glance</h2>
+                    </div>
+                    <div class="information-grid">
+                        <div>
+                            <span>Property type</span>
+                            <strong id="information-type">Shared Home</strong>
+                        </div>
+                        <div>
+                            <span>Billing period</span>
+                            <strong>1st – last day of month</strong>
+                        </div>
+                        <div>
+                            <span>Number of units</span>
+                            <strong id="information-units">4 registered rooms</strong>
+                        </div>
+                        <div>
+                            <span>Your permission</span>
+                            <strong id="information-role">Property manager</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Utility Connections -->
+                <div class="details-panel">
+                    <div class="details-heading">
+                        <small>ACTIVE UTILITIES</small>
+                        <h2>Utility connections</h2>
+                    </div>
+                    <div class="utility-row" id="electricity-row">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="utility-description">
+                            <h3>Electricity</h3>
+                            <p>₱12.20 per kWh</p>
+                        </div>
+                        <span class="active-status">● ACTIVE</span>
+                    </div>
+                    <div class="utility-row" id="water-row">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <div class="utility-description">
+                            <h3>Water</h3>
+                            <p>₱28.40 per m³</p>
+                        </div>
+                        <span class="active-status">● ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Members -->
+            <div class="details-panel">
+                <div class="details-heading member-heading">
+                    <div>
+                        <small>PROPERTY MEMBERS</small>
+                        <h2 id="connected-members">5 people connected</h2>
+                    </div>
+                    <button class="btn-secondary" id="invite-button">
+                        <i class="fa-solid fa-user-plus"></i> Invite member
+                    </button>
+                </div>
+                <div class="member-content">
+                    <div class="member-avatars" id="member-avatars">
+                        <span>AR</span>
+                        <span>JM</span>
+                        <span>LC</span>
+                        <span>RT</span>
+                        <span>+1</span>
+                    </div>
+                    <p>Members only access property information permitted by their membership.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members -->
+        <section class="tab-content" id="members" hidden>
+            <div class="details-panel record-panel">
+                <div class="details-heading record-heading">
+                    <div>
+                        <small>MEMBERS</small>
+                        <h2>Members for Maple House</h2>
+                    </div>
+                    <button class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add new
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">01</span>
+                    <div class="record-description">
+                        <h3>Alex Rivera</h3>
+                        <p>Manager</p>
+                    </div>
+                    <span class="record-info">Room 3B</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">02</span>
+                    <div class="record-description">
+                        <h3>Jamie Cruz</h3>
+                        <p>Member</p>
+                    </div>
+                    <span class="record-info">Room 2A</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">03</span>
+                    <div class="record-description">
+                        <h3>Lea Chen</h3>
+                        <p>Member</p>
+                    </div>
+                    <span class="record-info">Room 1A</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Units and Rooms -->
+        <section class="tab-content" id="units" hidden>
+            <div class="details-panel record-panel">
+                <div class="details-heading record-heading">
+                    <div>
+                        <small>UNITS & ROOMS</small>
+                        <h2>Units & rooms for Maple House</h2>
+                    </div>
+                    <button class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add new
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">01</span>
+                    <div class="record-description">
+                        <h3>Room 1A</h3>
+                        <p>Occupied</p>
+                    </div>
+                    <span class="record-info">2 submeters</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">02</span>
+                    <div class="record-description">
+                        <h3>Room 2A</h3>
+                        <p>Occupied</p>
+                    </div>
+                    <span class="record-info">2 submeters</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">03</span>
+                    <div class="record-description">
+                        <h3>Room 3B</h3>
+                        <p>Occupied</p>
+                    </div>
+                    <span class="record-info">2 submeters</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submeters -->
+        <section class="tab-content" id="meters" hidden>
+            <div class="details-panel record-panel">
+                <div class="details-heading record-heading">
+                    <div>
+                        <small>SUBMETERS</small>
+                        <h2>Submeters for Maple House</h2>
+                    </div>
+                    <button class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add new
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">01</span>
+                    <div class="record-description">
+                        <h3>EL-03B-2188</h3>
+                        <p>Electricity</p>
+                    </div>
+                    <span class="record-info">Room 3B</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">02</span>
+                    <div class="record-description">
+                        <h3>WT-03B-0842</h3>
+                        <p>Water</p>
+                    </div>
+                    <span class="record-info">Room 3B</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">03</span>
+                    <div class="record-description">
+                        <h3>EL-02A-1902</h3>
+                        <p>Electricity</p>
+                    </div>
+                    <span class="record-info">Room 2A</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity -->
+        <section class="tab-content" id="activity" hidden>
+            <div class="details-panel record-panel">
+                <div class="details-heading record-heading">
+                    <div>
+                        <small>ACTIVITY</small>
+                        <h2>Activity for Maple House</h2>
+                    </div>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">01</span>
+                    <div class="record-description">
+                        <h3>Reading recorded</h3>
+                        <p>Room 3B electricity</p>
+                    </div>
+                    <span class="record-info">2 hours ago</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">02</span>
+                    <div class="record-description">
+                        <h3>Bill generated</h3>
+                        <p>March 2026</p>
+                    </div>
+                    <span class="record-info">1 day ago</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="record-row">
+                    <span class="record-number">03</span>
+                    <div class="record-description">
+                        <h3>Member joined</h3>
+                        <p>Lea Chen</p>
+                    </div>
+                    <span class="record-info">4 days ago</span>
+                    <button class="record-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="properties.js"></script>
+    <script src="approval.js"></script>
+</body>
+</html>

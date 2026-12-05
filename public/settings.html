@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Settings - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" type="button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Owner / Admin</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-building"></i>
+                <span id="rooms-label">Rooms & Units</span>
+            </a>
+
+            <a href="#" id="members-link">
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+
+            <a href="#" id="announcements-link">
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" id="notifications-link">
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+
+            <a href="#" id="settings-link" class="active" aria-current="page">
+                <i class="fa-solid fa-gear"></i> Property Settings
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <p>
+                <strong id="breadcrumb-property">Loading...</strong>
+                <i class="fa-solid fa-chevron-right"></i>
+                Property Settings
+            </p>
+
+            <div class="top-icons">
+                <button id="menu-button" type="button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="profile.html" class="avatar" id="settings-avatar" aria-label="My profile" style="text-decoration: none;">--</a>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="settings-content" hidden>
+
+            <!-- Page Header -->
+            <section class="property-header">
+                <div>
+                    <p class="section-label">PROPERTY MANAGEMENT</p>
+                    <h1>Property Settings</h1>
+                    <p>Manage your property information and invitation code.</p>
+                </div>
+            </section>
+
+            <div class="settings-section" id="general-section">
+
+                <!-- Property Information -->
+                <section class="dashboard-panel settings-panel">
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div>
+                            <h2>Property information</h2>
+                            <p>Manage your property details.</p>
+                        </div>
+                    </div>
+
+                    <form id="property-settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="property-name">Property name</label>
+                                <input type="text" id="property-name" maxlength="100" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="property-type">Property type</label>
+                                <select id="property-type" required>
+                                    <option value="">Select property type</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="property-address">Property address</label>
+                            <input type="text" id="property-address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="property-description">Description</label>
+                            <textarea id="property-description" rows="4" placeholder="Enter property description"></textarea>
+                        </div>
+
+                        <p class="settings-message" id="property-message" role="status"></p>
+
+                        <div class="settings-actions">
+                            <button type="submit" class="btn-primary" id="save-property">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save changes
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Invitation Code -->
+                <section class="dashboard-panel settings-panel">
+                    <div class="settings-panel-heading">
+                        <div class="settings-icon">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+
+                        <div>
+                            <h2>Property invitation</h2>
+                            <p>Share your invitation code with tenants.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="invitation-code">Invitation code</label>
+
+                        <div class="invitation-code-box">
+                            <input type="text" id="invitation-code" readonly>
+
+                            <button type="button" class="btn-secondary" id="copy-code">
+                                <i class="fa-regular fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-notice">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>Regenerating your invitation code will invalidate the previous code. Existing property members will not be removed.</p>
+                    </div>
+
+                    <p class="settings-message" id="invitation-message" role="status"></p>
+
+                    <div class="settings-actions">
+                        <button type="button" class="btn-secondary" id="regenerate-code">
+                            <i class="fa-solid fa-rotate"></i>
+                            Regenerate code
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <dialog class="unit-modal" id="invitation-modal">
+        <button type="button" class="modal-close" id="close-invitation-modal" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Regenerate invitation code?</h2>
+
+        <p>The previous invitation code will no longer work. Existing members will remain in the property.</p>
+
+        <div class="settings-actions">
+            <button type="button" class="btn-secondary" id="cancel-regenerate">
+                Cancel
+            </button>
+
+            <button type="button" class="btn-primary" id="confirm-regenerate">
+                Regenerate code
+            </button>
+        </div>
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

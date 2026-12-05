@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disputes - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Member</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+
+            <a href="#" class="active" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-building"></i> Rooms &amp; units
+            </a>
+
+            <a href="#" id="members-link" hidden>
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+
+            <a href="#" id="announcements-link">
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" id="notifications-link">
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+
+            <a href="#" id="settings-link">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-regular fa-user"></i> My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <div>
+                <button id="menu-button" type="button" aria-label="Open navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span>Disputes / </span>
+                <strong id="breadcrumb-property">Loading...</strong>
+            </div>
+
+            <div class="top-icons">
+                <div class="avatar" id="user-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="disputes-content" hidden>
+
+            <!-- Page Header -->
+            <div class="dashboard-header">
+                <div>
+                    <p class="section-label">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        CASE MANAGEMENT
+                    </p>
+
+                    <h1>Disputes</h1>
+
+                    <p>
+                        Resolve concerns without silently changing
+                        official bills or payment status.
+                    </p>
+                </div>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="export-disputes" disabled>
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+
+                    <button class="btn-primary" id="new-dispute" hidden disabled>
+                        <i class="fa-solid fa-plus"></i> New record
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-container dispute-summary">
+                <div class="summary-card">
+                    <p>Open</p>
+                    <h2 id="open-disputes">0</h2>
+                    <small>Awaiting response</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Under review</p>
+                    <h2 id="review-disputes">0</h2>
+                    <small>Currently being reviewed</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Resolved</p>
+                    <h2 id="resolved-disputes">0</h2>
+                    <small>Successfully addressed concerns</small>
+                </div>
+            </div>
+
+            <!-- Dispute Records -->
+            <section class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2 id="records-title">Recent records</h2>
+                        <small id="record-count">0 records shown</small>
+                    </div>
+
+                    <div class="dispute-filters">
+                        <input type="search" id="dispute-search" placeholder="Search records..."
+                            aria-label="Search disputes">
+
+                        <select id="dispute-status-filter" aria-label="Filter dispute status">
+                            <option value="">All statuses</option>
+                            <option value="Pending">Open</option>
+                            <option value="Under Review">Under review</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Case</th>
+                                <th>Category</th>
+                                <th>Related record</th>
+                                <th>Submitted by</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dispute-records">
+                            <tr>
+                                <td colspan="6">
+                                    No dispute records available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <small id="pagination-info">Showing 0 records</small>
+
+                    <div class="pagination-buttons">
+                        <button id="previous-page" disabled>
+                            Previous
+                        </button>
+
+                        <button id="current-page">1</button>
+
+                        <button id="next-page" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Submit Dispute Modal -->
+    <dialog class="unit-modal" id="dispute-modal">
+        <div class="modal-heading">
+            <h2>Submit dispute</h2>
+
+            <button type="button" id="close-dispute-modal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="dispute-form">
+            <div class="form-group">
+                <label for="dispute-bill">Related bill</label>
+
+                <select id="dispute-bill" required>
+                    <option value="">Select a bill</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dispute-category">Category</label>
+
+                <select id="dispute-category" required>
+                    <option value="">Select category</option>
+                    <option value="Billing allocation">Billing allocation</option>
+                    <option value="Consumption concern">Consumption concern</option>
+                    <option value="Payment concern">Payment concern</option>
+                    <option value="Incorrect bill">Incorrect bill</option>
+                    <option value="Incorrect meter reading">Incorrect meter reading</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dispute-description">Description</label>
+
+                <textarea id="dispute-description" rows="5" minlength="10" maxlength="1000"
+                    placeholder="Describe your concern..." required></textarea>
+
+                <small>Minimum of 10 characters.</small>
+            </div>
+
+            <p class="form-error" id="dispute-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="cancel-dispute">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary" id="submit-dispute">
+                    Submit dispute
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Dispute Details Modal -->
+    <dialog class="unit-modal" id="dispute-details-modal">
+        <div class="modal-heading">
+            <h2>Dispute details</h2>
+
+            <button type="button" id="close-dispute-details" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="dispute-details-content"></div>
+
+        <!-- Admin Response -->
+        <form id="review-form" hidden>
+            <div class="form-group">
+                <label for="review-status">Update status</label>
+
+                <select id="review-status" required>
+                    <option value="Under Review">Under review</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="manager-response">Admin response</label>
+
+                <textarea id="manager-response" rows="4" minlength="5" maxlength="1000"
+                    placeholder="Provide an explanation or response..." required></textarea>
+            </div>
+
+            <p class="form-error" id="review-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="save-response">
+                    Save response
+                </button>
+            </div>
+        </form>
+
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" id="cancel-dispute-details">
+                Close
+            </button>
+        </div>
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="disputes.js"></script>
+</body>
+
+</html>

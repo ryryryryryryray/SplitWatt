@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Property - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="overview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3>Loading...</h3>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Overview
+            </a>
+
+            <a href="properties.html" class="active">
+                <i class="fa-solid fa-building"></i> My Properties
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+
+            <a href="account-settings.html">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>Create Property</strong></p>
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="profile.html" class="avatar" aria-label="My profile" style="text-decoration: none;">--</a>
+            </div>
+        </div>
+        <a href="properties.html" class="back-link">← Back to properties</a>
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <p class="section-label">NEW SHARED SPACE</p>
+                <h1>Create a property</h1>
+                <p>Set up the shared space, then invite members and register its submeters.</p>
+            </div>
+        </header>
+        <!-- Property Information -->
+        <section class="create-panel">
+            <div class="create-heading">
+                <div class="card-icon">01</div>
+                <div>
+                    <h2>Property information</h2>
+                    <p>Basic details members will use to identify this property.</p>
+                </div>
+            </div>
+            <form id="create-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="property-name">Property name</label>
+                        <input type="text" id="property-name" placeholder="e.g. Willow Shared Home" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="property-type">Property type</label>
+                        <select id="property-type">
+                            <option>Apartment</option>
+                            <option>Shared Home</option>
+                            <option>Boarding House</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="property-address">Complete address</label>
+                    <input type="text" id="property-address" placeholder="Street, city, province" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-description">Description</label>
+                    <textarea id="property-description"
+                        placeholder="Add useful information about this shared space"></textarea>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="property-units">Number of units or rooms</label>
+                        <input type="number" id="property-units" value="4" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Utility types</label>
+                        <div class="utility-options">
+                            <label class="utility-option">
+                                <input type="checkbox" name="utility" value="Electricity" checked>
+                                <i class="fa-solid fa-bolt"></i> Electricity
+                            </label>
+                            <label class="utility-option">
+                                <input type="checkbox" name="utility" value="Water">
+                                <i class="fa-solid fa-droplet"></i> Water
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <p id="create-error" class="form-error"></p>
+                <div class="form-actions">
+                    <a href="properties.html" class="btn-secondary">Cancel</a>
+                    <button type="submit" class="btn-primary">
+                        Create property <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="properties.js"></script>
+</body>
+
+</html>

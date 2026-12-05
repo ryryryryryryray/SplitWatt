@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Loading...</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="#" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-comments"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-door-open"></i>
+                <span id="rooms-label">Rooms &amp; Units</span>
+            </a>
+            <a href="#" id="members-link" hidden>
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+            <a href="#" id="announcements-link">
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+            <a href="#" id="reports-link">
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" class="active" id="notifications-link">
+                <i class="fa-solid fa-bell"></i> Notifications
+            </a>
+            <a href="#" id="settings-link" data-unavailable>
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <header class="top-bar">
+            <button type="button" class="menu-button" id="menu-button" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="top-icons">
+                <a href="#" class="notification-bell" id="notification-bell" aria-label="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="bell-count" hidden>0</span>
+                </a>
+                <a href="profile.html" class="avatar" id="user-avatar">--</a>
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <div>
+                <p class="section-label">GENERAL</p>
+                <h1>Notifications</h1>
+                <p>Stay informed about your property and account activities.</p>
+            </div>
+
+            <div class="header-buttons">
+                <button type="button" class="btn-secondary" id="refresh-notifications">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                </button>
+                <button type="button" class="btn-primary" id="mark-all-read" disabled>
+                    <i class="fa-solid fa-check-double"></i> Mark all as read
+                </button>
+            </div>
+        </div>
+
+        <p id="notification-message" role="status" aria-live="polite">Loading notifications...</p>
+
+        <div id="notification-content" hidden>
+
+            <!-- Notification Summary -->
+            <div class="summary-container notification-summary">
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <p>Total Notifications</p>
+                    <h2 id="total-notifications">0</h2>
+                    <small>All property notifications</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <p>Unread</p>
+                    <h2 id="unread-notifications">0</h2>
+                    <small>New notifications</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-envelope-open"></i>
+                    </div>
+                    <p>Read</p>
+                    <h2 id="read-notifications">0</h2>
+                    <small>Previously viewed</small>
+                </div>
+            </div>
+
+            <!-- Notification Records -->
+            <section class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Your notifications</h2>
+                        <p>View recent updates and important activities.</p>
+                    </div>
+                </div>
+
+                <!-- Notification Filters -->
+                <div class="notification-filters">
+                    <button type="button" class="notification-filter active" data-filter="all" aria-pressed="true">
+                        All
+                    </button>
+                    <button type="button" class="notification-filter" data-filter="unread" aria-pressed="false">
+                        Unread
+                    </button>
+                    <button type="button" class="notification-filter" data-filter="read" aria-pressed="false">
+                        Read
+                    </button>
+                </div>
+
+                <!-- Notification List -->
+                <div id="notification-list"></div>
+
+                <!-- Empty State -->
+                <div class="notification-empty" id="notification-empty" hidden>
+                    <i class="fa-regular fa-bell"></i>
+                    <h3>No notifications</h3>
+                    <p>You are all caught up!</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="notification-pagination" id="notification-pagination" hidden>
+                    <p id="notification-page-info"></p>
+                    <div class="pagination-buttons">
+                        <button type="button" id="previous-page" aria-label="Previous page">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <span id="current-page">1</span>
+                        <button type="button" id="next-page" aria-label="Next page">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="property-switcher.js"></script>
+    <script src="notifications.js"></script>
+</body>
+
+</html>

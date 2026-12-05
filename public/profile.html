@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="overview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="personal-overview">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3 id="workspace-name">Loading...</h3>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Overview
+            </a>
+            <a href="properties.html">
+                <i class="fa-solid fa-building"></i> My Properties
+            </a>
+            <a href="profile.html" class="active">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+            <a href="account-settings.html">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>My Profile</strong></p>
+
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="avatar" id="top-avatar">--</div>
+            </div>
+        </div>
+
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <p class="section-label">ACCOUNT INFORMATION</p>
+                <h1>My Profile</h1>
+                <p>View and manage your personal account information.</p>
+            </div>
+        </header>
+
+        <p id="profile-loading">Loading your profile...</p>
+        <p id="profile-error" class="overview-error" hidden></p>
+
+        <div class="profile-layout" id="profile-content" hidden>
+
+            <!-- Profile Summary -->
+            <section class="profile-card">
+                <div class="profile-avatar" id="profile-avatar">--</div>
+
+                <h2 id="display-name">Loading...</h2>
+                <p id="display-email">--</p>
+
+                <span class="profile-status">● ACTIVE</span>
+
+                <div class="profile-information">
+                    <div class="profile-info-row">
+                        <span>Member since</span>
+                        <strong id="member-since">--</strong>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <span>Properties</span>
+                        <strong id="property-count">0</strong>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <span>Account type</span>
+                        <strong>Universal</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Settings -->
+            <div class="profile-settings">
+                <section class="details-panel">
+                    <div class="details-heading">
+                        <small>PROFILE INFORMATION</small>
+                        <h2>Your account details</h2>
+                    </div>
+
+                    <form id="profile-form" class="settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="full-name">Full name</label>
+                                <input
+                                    type="text"
+                                    id="full-name"
+                                    maxlength="100"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profile-email">Email address</label>
+                                <input
+                                    type="email"
+                                    id="profile-email"
+                                    maxlength="150"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="save-profile">
+                            Save changes
+                        </button>
+
+                        <p id="profile-message" class="settings-message" role="status"></p>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bills & Payments - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3>Alex Rivera</h3>
+        </div>
+        <nav class="navigation">
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Overview</a>
+            <a href="properties.html"><i class="fa-solid fa-building"></i> My Properties</a>
+            <a href="readings.html"><i class="fa-solid fa-gauge"></i> Meter Readings</a>
+            <a href="bills.html" class="active"><i class="fa-solid fa-receipt"></i> Bills & Payments</a>
+            <a href="disputes.html"><i class="fa-solid fa-triangle-exclamation"></i> Disputes</a>
+            <a href="analytics.html"><i class="fa-solid fa-chart-column"></i> Reports & Analytics</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <a href="login.html" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>Bills & Payments</strong></p>
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <i class="fa-regular fa-bell"></i>
+                <div class="avatar">AR</div>
+            </div>
+        </div>
+
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <p class="section-label">BILLING CENTER</p>
+                <h1>Bills & payments</h1>
+                <p>Review transparent calculations and track every payment across your properties.</p>
+            </div>
+        </header>
+
+        <!-- Billing Summary -->
+        <section class="billing-summary">
+            <div class="billing-card">
+                <div class="billing-icon total-icon">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div class="billing-card-content">
+                    <small>TOTAL THIS MONTH</small>
+                    <h2>₱4,928.40</h2>
+                    <p>Across 2 properties</p>
+                </div>
+            </div>
+            <div class="billing-card">
+                <div class="billing-icon paid-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="billing-card-content">
+                    <small>PAID BILLS</small>
+                    <h2>₱2,599.70</h2>
+                    <p>3 bills settled</p>
+                </div>
+            </div>
+            <div class="billing-card">
+                <div class="billing-icon unpaid-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="billing-card-content">
+                    <small>UNPAID BILLS</small>
+                    <h2>₱1,842.50</h2>
+                    <p>1 bill due</p>
+                </div>
+            </div>
+            <div class="billing-card">
+                <div class="billing-icon pending-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="billing-card-content">
+                    <small>PENDING</small>
+                    <h2>₱486.20</h2>
+                    <p>Awaiting review</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Billing History -->
+        <section class="details-panel">
+            <div class="details-heading billing-heading">
+                <div>
+                    <small>BILLING HISTORY</small>
+                    <h2>All utility bills</h2>
+                </div>
+                <div class="billing-filters">
+                    <select id="filter-property" aria-label="Filter property">
+                        <option value="All">All properties</option>
+                        <option value="Maple House">Maple House</option>
+                        <option value="Cedar Residences">Cedar Residences</option>
+                    </select>
+                    <select id="filter-status" aria-label="Filter status">
+                        <option value="All">All statuses</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Unpaid">Unpaid</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bills Table -->
+            <div class="table-container">
+                <table class="billing-table">
+                    <thead>
+                        <tr>
+                            <th>PROPERTY</th>
+                            <th>BILLING PERIOD</th>
+                            <th>UTILITY</th>
+                            <th>AMOUNT</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="bill-list">
+                        <tr data-property="Maple House" data-status="Unpaid">
+                            <td><strong>Maple House</strong></td>
+                            <td>March 2026</td>
+                            <td>Electricity</td>
+                            <td><strong>₱1,842.50</strong></td>
+                            <td>Apr 12, 2026</td>
+                            <td>
+                                <span class="bill-status unpaid-status">● UNPAID</span>
+                            </td>
+                            <td>
+                                <button class="record-arrow bill-details" aria-label="View bill details">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-property="Maple House" data-status="Paid">
+                            <td><strong>Maple House</strong></td>
+                            <td>March 2026</td>
+                            <td>Water</td>
+                            <td><strong>₱486.20</strong></td>
+                            <td>Apr 12, 2026</td>
+                            <td>
+                                <span class="bill-status paid-status">● PAID</span>
+                            </td>
+                            <td>
+                                <button class="record-arrow bill-details" aria-label="View bill details">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-property="Cedar Residences" data-status="Paid">
+                            <td><strong>Cedar Residences</strong></td>
+                            <td>February 2026</td>
+                            <td>Electricity</td>
+                            <td><strong>₱1,364.80</strong></td>
+                            <td>Mar 12, 2026</td>
+                            <td>
+                                <span class="bill-status paid-status">● PAID</span>
+                            </td>
+                            <td>
+                                <button class="record-arrow bill-details" aria-label="View bill details">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-property="Maple House" data-status="Paid">
+                            <td><strong>Maple House</strong></td>
+                            <td>February 2026</td>
+                            <td>Electricity</td>
+                            <td><strong>₱1,725.40</strong></td>
+                            <td>Mar 12, 2026</td>
+                            <td>
+                                <span class="bill-status paid-status">● PAID</span>
+                            </td>
+                            <td>
+                                <button class="record-arrow bill-details" aria-label="View bill details">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="no-bills" class="no-readings" hidden>No matching bills found.</p>
+        </section>
+    </main>
+    <script src="bills.js"></script>
+</body>
+</html>

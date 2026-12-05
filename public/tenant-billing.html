@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Billing - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Member</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i>
+                        Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i>
+                        Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="tenant-home-link">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bolt"></i>
+                Electricity
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-droplet"></i>
+                Water
+            </a>
+
+            <a href="#" class="active" id="tenant-billing-link">
+                <i class="fa-solid fa-receipt"></i>
+                Billing
+            </a>
+
+            <a href="#" id="tenant-payments-link">
+                <i class="fa-solid fa-wallet"></i> 
+                Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-building"></i>
+                Rooms &amp; units
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-chart-column"></i>
+                Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-regular fa-user"></i>
+                My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log out
+        </a>
+    </aside>
+
+    <main class="dashboard">
+
+        <div class="top-bar">
+            <div>
+                <button id="menu-button" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span>Billing / </span>
+                <strong id="breadcrumb-property">Loading...</strong>
+            </div>
+
+            <div class="top-icons">
+                <div class="avatar" id="tenant-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message"></p>
+
+        <section id="billing-content" hidden>
+
+            <div class="dashboard-header">
+                <div>
+                    <p class="section-label" id="billing-period-label">
+                        BILLING PERIOD
+                    </p>
+                    <h1>Billing &amp; allocation</h1>
+                    <p>Review your utility bills and consumption breakdown.</p>
+                </div>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="export-bills" type="button">
+                        <i class="fa-solid fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+
+            <div class="tenant-month-filter">
+                <div class="form-group">
+                    <label for="billing-month">Billing month</label>
+                    <input type="month" id="billing-month">
+                </div>
+            </div>
+
+            <div class="summary-container tenant-billing-summary">
+
+                <div class="summary-card">
+                    <p>Total bills</p>
+                    <h2 id="total-bills">₱0.00</h2>
+                    <small>Total published utility charges</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Paid bills</p>
+                    <h2 id="paid-bills">₱0.00</h2>
+                    <small>Fully settled utility bills</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Outstanding</p>
+                    <h2 id="outstanding-bills">₱0.00</h2>
+                    <small>Bills awaiting full payment</small>
+                </div>
+
+            </div>
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>My billing records</h2>
+                        <small id="record-count">0 records shown</small>
+                    </div>
+
+                    <div class="tenant-billing-filters">
+                        <input type="search" id="billing-search" placeholder="Search records...">
+
+                        <select id="utility-filter">
+                            <option value="All">All utilities</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water">Water</option>
+                        </select>
+
+                        <select id="status-filter">
+                            <option value="All">All statuses</option>
+                            <option value="Unpaid">Unpaid</option>
+                            <option value="Paid">Paid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="rooms-table-wrapper">
+                    <table class="rooms-table">
+                        <thead>
+                            <tr>
+                                <th>Bill reference</th>
+                                <th>Room</th>
+                                <th>Utility</th>
+                                <th>Amount</th>
+                                <th>Due date</th>
+                                <th>Payment status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billing-records"></tbody>
+                    </table>
+                </div>
+
+                <div class="tenant-pagination">
+                    <small id="pagination-info">Showing 0 records</small>
+
+                    <div>
+                        <button type="button" id="previous-page">Previous</button>
+                        <button type="button" id="current-page" disabled>1</button>
+                        <button type="button" id="next-page">Next</button>
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+
+    <dialog class="unit-modal billing-modal" id="bill-details-modal">
+
+        <div class="tenant-modal-heading">
+            <div>
+                <h2>Utility Bill Details</h2>
+                <p>Review your individual bill breakdown.</p>
+            </div>
+
+            <button type="button" class="tenant-close-button" id="close-bill-details" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="bill-details-content"></div>
+
+        <div class="form-actions">
+            <button class="btn-secondary" type="button" id="cancel-bill-details">
+                Close
+            </button>
+
+            <button class="btn-primary" type="button" id="print-bill">
+                <i class="fa-solid fa-print"></i>
+                Print bill
+            </button>
+        </div>
+
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="tenant-billing.js"></script>
+
+</body>
+</html>

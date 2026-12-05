@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-utility="Electricity">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <!-- Property Switcher -->
+        <div class="property-switcher">
+            <button class="switcher-button" id="switcher-button" aria-expanded="false">
+                <div class="switcher-icon" id="property-initial">--</div>
+                <div class="switcher-description">
+                    <h3 id="selected-property">Loading...</h3>
+                    <small id="selected-role">Owner / Admin</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="switcher-dropdown" id="switcher-dropdown" hidden>
+                <p class="menu-label">SWITCH PROPERTY</p>
+                <div id="switcher-list"></div>
+
+                <div class="switcher-actions">
+                    <a href="create-property.html">
+                        <i class="fa-solid fa-plus"></i> Create property
+                    </a>
+                    <a href="join-property.html">
+                        <i class="fa-solid fa-users"></i> Join property
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <p class="menu-label">MAIN</p>
+
+            <a href="#" id="admin-home-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#" class="active" id="electricity-link">
+                <i class="fa-solid fa-bolt"></i> Electricity
+            </a>
+
+            <a href="#" id="water-link">
+                <i class="fa-solid fa-droplet"></i> Water
+            </a>
+
+            <a href="#" id="billing-link">
+                <i class="fa-solid fa-receipt"></i> Billing
+            </a>
+
+            <a href="#" id="payments-link">
+                <i class="fa-solid fa-wallet"></i> Payments
+            </a>
+
+            <a href="#" id="disputes-link">
+                <i class="fa-solid fa-triangle-exclamation"></i> Disputes
+            </a>
+
+            <p class="menu-label">PROPERTY</p>
+
+            <a href="#" id="rooms-link">
+                <i class="fa-solid fa-building"></i> Rooms & units
+            </a>
+
+            <a href="#" id="members-link">
+                <i class="fa-solid fa-users"></i> Members
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-chart-column"></i> Reports
+            </a>
+
+            <p class="menu-label">GENERAL</p>
+
+            <a href="#" data-unavailable>
+                <i class="fa-regular fa-bell"></i> Notifications
+            </a>
+
+            <a href="#" data-unavailable>
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My profile
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>
+                Electricity /
+                <strong id="breadcrumb-property">Loading...</strong>
+            </p>
+
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="avatar" id="admin-avatar">--</div>
+            </div>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <div id="utility-content" hidden>
+            <!-- Page Header -->
+            <section class="property-header rooms-header">
+                <div>
+                    <p class="section-label">ELECTRICITY MONITORING</p>
+                    <h1>Electricity</h1>
+                    <p>Monitor and manage electricity consumption across rooms.</p>
+                </div>
+
+                <div class="header-buttons">
+                    <button class="btn-secondary" id="export-readings" disabled>
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+
+                    <button class="btn-primary" id="new-reading" disabled>
+                        <i class="fa-solid fa-plus"></i> New record
+                    </button>
+                </div>
+            </section>
+
+            <!-- Reporting Period -->
+            <section class="utility-period">
+                <div class="form-group">
+                    <label for="reading-month">Reporting month</label>
+                    <input type="month" id="reading-month">
+                </div>
+            </section>
+
+            <!-- Consumption Summary -->
+            <section class="rooms-summary">
+                <div class="summary-card">
+                    <p>Current use</p>
+                    <h2 id="total-consumption">0 kWh</h2>
+                    <small>Recorded room consumption</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Active meters</p>
+                    <h2 id="active-meters">0</h2>
+                    <small>Registered electricity meters</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Estimated charge</p>
+                    <h2 id="estimated-charge">--</h2>
+                    <small id="utility-rate">Rate not configured</small>
+                </div>
+            </section>
+
+            <!-- Consumption Trend -->
+<section class="dashboard-panel utility-chart-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Consumption trend</h2>
+            <p id="trend-description">
+                Recorded electricity consumption
+            </p>
+        </div>
+
+        <div class="trend-filters">
+            <button type="button" data-period="daily">
+                Daily
+            </button>
+
+            <button type="button" data-period="weekly" class="active">
+                Weekly
+            </button>
+
+            <button type="button" data-period="monthly">
+                Monthly
+            </button>
+        </div>
+    </div>
+
+    <div class="utility-chart">
+        <canvas id="consumption-trend"></canvas>
+    </div>
+
+    <p class="utility-empty" id="trend-empty" hidden>
+        No electricity readings available.
+    </p>
+</section>
+
+    <!-- Room and Unit Breakdown -->
+<section class="dashboard-panel">
+    <div class="rooms-table-heading">
+        <div>
+            <h2>Room & unit breakdown</h2>
+            <p id="record-count">0 records shown</p>
+        </div>
+
+        <div class="rooms-filters">
+            <input
+                type="search"
+                id="reading-search"
+                placeholder="Search records..."
+            >
+
+            <select id="reading-room-filter">
+                <option value="All">All rooms</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="rooms-table-wrapper">
+        <table class="rooms-table">
+            <thead>
+                <tr>
+                    <th>Room / Unit</th>
+                    <th>Consumption</th>
+                    <th>Change</th>
+                    <th>Estimated charge</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="reading-records"></tbody>
+        </table>
+    </div>
+
+    <div class="table-pagination">
+        <p id="pagination-info">Showing 0 records</p>
+
+        <div class="pagination-buttons">
+            <button id="previous-page">Previous</button>
+            <span id="current-page">1</span>
+            <button id="next-page">Next</button>
+        </div>
+    </div>
+</section>
+
+    <!-- New Reading Modal -->
+    <dialog class="unit-modal" id="reading-modal" aria-labelledby="reading-modal-title">
+        <div class="unit-modal-header">
+            <div>
+                <p class="section-label">METER READINGS</p>
+                <h2 id="reading-modal-title">New electricity record</h2>
+            </div>
+
+            <button
+                type="button"
+                class="unit-close-button"
+                id="close-reading-modal"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="unit-modal-description">
+            Record the electricity reading from a registered submeter.
+        </p>
+
+        <form id="reading-form">
+            <div class="form-group">
+                <label for="reading-room">Room / Unit</label>
+
+                <select id="reading-room" required>
+                    <option value="">Select room</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reading-meter">Meter number</label>
+
+                <input
+                    type="text"
+                    id="reading-meter"
+                    placeholder="Select a room first"
+                    readonly
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="previous-reading">Previous reading (kWh)</label>
+
+                <input
+                    type="number"
+                    id="previous-reading"
+                    min="0"
+                    max="9999999999.99"
+                    step="0.01"
+                    placeholder="e.g. 1200"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="current-reading">Current reading (kWh)</label>
+
+                <input
+                    type="number"
+                    id="current-reading"
+                    min="0"
+                    max="9999999999.99"
+                    step="0.01"
+                    placeholder="e.g. 1280"
+                    required
+                >
+            </div>
+
+            <div class="reading-result">
+                <p>Calculated consumption</p>
+                <h2 id="calculated-consumption">0.00 kWh</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="reading-date">Reading date</label>
+                <input type="date" id="reading-date" required>
+            </div>
+
+            <p id="reading-warning" role="status"></p>
+            <p class="form-error" id="reading-error" role="alert"></p>
+
+            <div class="unit-modal-actions">
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancel-reading"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="save-reading"
+                >
+                    <i class="fa-solid fa-check"></i> Save record
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="property-switcher.js"></script>
+    <script src="utilities.js"></script>
+</body>
+</html>

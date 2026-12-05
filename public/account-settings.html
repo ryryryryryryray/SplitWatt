@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="overview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="personal-overview">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3 id="workspace-name">Loading...</h3>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Overview
+            </a>
+            <a href="properties.html">
+                <i class="fa-solid fa-building"></i> My Properties
+            </a>
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+            <a href="account-settings.html" class="active">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <a href="login.html" class="logout" id="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>Settings</strong></p>
+
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="profile.html" class="avatar" id="top-avatar" aria-label="My profile" style="text-decoration: none;">--</a>
+            </div>
+        </div>
+
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <p class="section-label">ACCOUNT SETTINGS</p>
+                <h1>Settings</h1>
+                <p>Manage your account security and notification preferences.</p>
+            </div>
+        </header>
+
+        <p id="settings-loading">Loading settings...</p>
+        <p id="settings-error" class="overview-error" hidden></p>
+
+        <div class="profile-settings" id="settings-content" hidden>
+
+            <!-- Security -->
+            <section class="details-panel">
+                <div class="details-heading">
+                    <small>SECURITY</small>
+                    <h2>Change password</h2>
+                </div>
+
+                <form id="password-form" class="settings-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="current-password">Current password</label>
+                            <input
+                                type="password"
+                                id="current-password"
+                                placeholder="Current password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new-password">New password</label>
+                            <input
+                                type="password"
+                                id="new-password"
+                                placeholder="At least 8 characters"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm new password</label>
+                            <input
+                                type="password"
+                                id="confirm-password"
+                                placeholder="Confirm new password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="update-password">
+                        Update password
+                    </button>
+
+                    <p id="password-message" class="settings-message" role="status"></p>
+                </form>
+            </section>
+
+            <!-- Notification Preferences -->
+            <section class="details-panel">
+                <div class="details-heading">
+                    <small>NOTIFICATIONS</small>
+                    <h2>Notification preferences</h2>
+                    <p>These preferences apply to all your properties.</p>
+                </div>
+
+                <form id="notification-form" class="settings-form">
+                    <div class="notification-row">
+                        <div>
+                            <h3>Bill notifications</h3>
+                            <p>New utility bills and billing updates</p>
+                        </div>
+                        <label class="notification-switch">
+                            <input type="checkbox" id="bill-notifications" aria-label="Bill notifications">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-row">
+                        <div>
+                            <h3>Payment notifications</h3>
+                            <p>Payment submissions and verification updates</p>
+                        </div>
+                        <label class="notification-switch">
+                            <input type="checkbox" id="payment-notifications" aria-label="Payment notifications">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-row">
+                        <div>
+                            <h3>Dispute notifications</h3>
+                            <p>New disputes and resolution updates</p>
+                        </div>
+                        <label class="notification-switch">
+                            <input type="checkbox" id="dispute-notifications" aria-label="Dispute notifications">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-row">
+                        <div>
+                            <h3>Announcement notifications</h3>
+                            <p>New property announcements</p>
+                        </div>
+                        <label class="notification-switch">
+                            <input type="checkbox" id="announcement-notifications" aria-label="Announcement notifications">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-row">
+                        <div>
+                            <h3>Room request notifications</h3>
+                            <p>Room transfer and check-out request updates</p>
+                        </div>
+                        <label class="notification-switch">
+                            <input type="checkbox" id="room-notifications" aria-label="Room request notifications">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary save-preferences" id="save-preferences">
+                        Save preferences
+                    </button>
+
+                    <p id="notification-message" class="settings-message" role="status"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="account-settings.js"></script>
+</body>
+</html>

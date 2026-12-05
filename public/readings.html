@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meter Readings - SplitWatt</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h2>Split<span>Watt</span></h2>
+                <small>UTILITY SHARING, MADE CLEAR</small>
+            </div>
+        </a>
+        <div class="workspace">
+            <small>PERSONAL WORKSPACE</small>
+            <h3>Alex Rivera</h3>
+        </div>
+        <nav class="navigation">
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Overview</a>
+            <a href="properties.html"><i class="fa-solid fa-building"></i> My Properties</a>
+            <a href="readings.html" class="active"><i class="fa-solid fa-gauge"></i> Meter Readings</a>
+            <a href="bills.html"><i class="fa-solid fa-receipt"></i> Bills & Payments</a>
+            <a href="disputes.html"><i class="fa-solid fa-triangle-exclamation"></i> Disputes</a>
+            <a href="analytics.html"><i class="fa-solid fa-chart-column"></i> Reports & Analytics</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <a href="login.html" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+        </a>
+    </aside>
+    <!-- Main Content -->
+    <main class="dashboard">
+        <div class="top-bar">
+            <p>SplitWatt / <strong>Meter Readings</strong></p>
+            <div class="top-icons">
+                <button id="menu-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <i class="fa-regular fa-bell"></i>
+                <div class="avatar">AR</div>
+            </div>
+        </div>
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <p class="section-label">USAGE RECORDS</p>
+                <h1>Meter readings</h1>
+                <p>Record verified values and keep a clear consumption history for every unit.</p>
+            </div>
+        </header>
+        <div class="readings-layout">
+            <!-- Reading Form -->
+            <section class="details-panel">
+                <div class="details-heading">
+                    <small>NEW READING</small>
+                    <h2>Record meter value</h2>
+                </div>
+                <form id="reading-form" class="reading-form">
+                    <div class="form-group">
+                        <label for="reading-property">Property</label>
+                        <select id="reading-property">
+                            <option>Maple House</option>
+                            <option>Cedar Residences</option>
+                        </select>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="reading-room">Unit or room</label>
+                            <select id="reading-room">
+                                <option>Room 3B</option>
+                                <option>Room 1A</option>
+                                <option>Room 2A</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="utility-type">Utility type</label>
+                            <select id="utility-type">
+                                <option>Electricity</option>
+                                <option>Water</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="meter-number">Meter number</label>
+                        <input type="text" id="meter-number" value="EL-03B-2188" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="previous-reading">Previous reading</label>
+                            <input type="number" id="previous-reading" value="1284" min="0" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="current-reading">Current reading</label>
+                            <input type="number" id="current-reading" value="1432" min="0" step="any" required>
+                        </div>
+                    </div>
+                    <!-- Calculated Consumption -->
+                    <div class="consumption-preview">
+                        <i class="fa-solid fa-bolt" id="consumption-icon"></i>
+                        <div class="consumption-value">
+                            <small>CALCULATED CONSUMPTION</small>
+                            <h3 id="consumption-result">148 kWh</h3>
+                        </div>
+                        <span id="consumption-formula">1432 − 1284</span>
+                    </div>
+                    <p id="reading-error" class="form-error"></p>
+                    <div class="form-group">
+                        <label for="reading-date">Reading date</label>
+                        <input type="date" id="reading-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reading-photo">Reading photo (optional)</label>
+                        <input type="file" id="reading-photo" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn-primary add-reading">
+                        Add reading <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </section>
+            <!-- Reading History -->
+            <section class="details-panel reading-history">
+                <div class="details-heading">
+                    <small>READING HISTORY</small>
+                    <h2 id="reading-count">3 recorded readings</h2>
+                </div>
+                <!-- Search and Filter -->
+                <div class="reading-filters">
+                    <div class="reading-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-readings" placeholder="Search readings...">
+                    </div>
+                    <select id="filter-utility">
+                        <option value="All">All utilities</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Water">Water</option>
+                    </select>
+                </div>
+                <!-- Readings Table -->
+                <div class="table-container">
+                    <table class="readings-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>PROPERTY / UNIT</th>
+                                <th>UTILITY</th>
+                                <th>READINGS</th>
+                                <th>CONSUMPTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reading-list">
+                            <tr>
+                                <td>Mar 28, 2026</td>
+                                <td>
+                                    <strong>Maple House</strong>
+                                    <small>Room 3B</small>
+                                </td>
+                                <td>Electricity</td>
+                                <td>1284 → 1432</td>
+                                <td><strong>148 kWh</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Mar 27, 2026</td>
+                                <td>
+                                    <strong>Maple House</strong>
+                                    <small>Room 3B</small>
+                                </td>
+                                <td>Water</td>
+                                <td>355 → 374</td>
+                                <td><strong>19 m³</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Mar 26, 2026</td>
+                                <td>
+                                    <strong>Cedar Residences</strong>
+                                    <small>Unit 2A</small>
+                                </td>
+                                <td>Electricity</td>
+                                <td>986 → 1098</td>
+                                <td><strong>112 kWh</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p id="no-readings" class="no-readings" hidden>No matching readings found.</p>
+            </section>
+        </div>
+    </main>
+    <script src="readings.js"></script>
+</body>
+</html>
